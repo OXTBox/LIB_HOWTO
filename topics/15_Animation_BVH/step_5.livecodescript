@@ -1,9 +1,9 @@
 -- HOWTO 15 Animation: BVH, step 5: walk forward without skating
--- Adding: move at the clip's cycle_travel speed, turned to walk across
--- Needs topics 03, 06 and 14. Clips: LIB_MOCAP/library (BVH captures turned into stick text).
+-- Adding: move at the clip's travel speed, turned to walk across
+-- Needs topics 03, 06 and 14. Clips: LIB_MOCAP/library, as stick text: proc_walk is worked out by maths, iGame3D_underHandThrow is a BVH capture.
 
-constant kWalk = "Animazoo_gangster_walk"
-constant kIdle = "Animazoo_hands_on_hips"
+constant kWalk = "proc_walk"
+constant kIdle = "iGame3D_underHandThrow"   -- it stands and shifts its weight before the throw
 constant kM = 30   -- engine units a metre
 local sClip, sFig, sT, sStepMS, sX
 
@@ -24,8 +24,8 @@ end Game.OnStart
 
 on Game.OnUpdate
    local tSpeed
-   -- the clip walks cycle_travel metres a second: move exactly that fast, and the feet stay put
-   put sClip[kWalk]["cycle_travel"] * kM * sStepMS / 1000 into tSpeed
+   -- the clip walks "travel" metres a second: move exactly that fast, and the feet stay put
+   put sClip[kWalk]["travel"] * kM * sStepMS / 1000 into tSpeed
    add tSpeed to sX
    if sX > 120 then put -120 into sX   -- off the right edge: start again on the left
    SetObjectPosition sFig, sX, 30, 150

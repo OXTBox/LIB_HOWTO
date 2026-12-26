@@ -1,9 +1,9 @@
 -- HOWTO 15 Animation: BVH, step 4: play it
 -- Adding: Game.OnUpdate moves through the frames at fps; Fig.Show swaps the mesh
--- Needs topics 03, 06 and 14. Clips: LIB_MOCAP/library (BVH captures turned into stick text).
+-- Needs topics 03, 06 and 14. Clips: LIB_MOCAP/library, as stick text: proc_walk is worked out by maths, iGame3D_underHandThrow is a BVH capture.
 
-constant kWalk = "Animazoo_gangster_walk"
-constant kIdle = "Animazoo_hands_on_hips"
+constant kWalk = "proc_walk"
+constant kIdle = "iGame3D_underHandThrow"   -- it stands and shifts its weight before the throw
 constant kM = 30   -- engine units a metre
 local sClip, sFig, sT, sStepMS
 

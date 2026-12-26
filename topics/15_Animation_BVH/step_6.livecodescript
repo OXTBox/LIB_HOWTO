@@ -1,9 +1,9 @@
 -- HOWTO 15 Animation: BVH, step 6: walk and stand
 -- Adding: an idle clip; W walks, no key stands (Fig.Keys test hook)
--- Needs topics 03, 06 and 14. Clips: LIB_MOCAP/library (BVH captures turned into stick text).
+-- Needs topics 03, 06 and 14. Clips: LIB_MOCAP/library, as stick text: proc_walk is worked out by maths, iGame3D_underHandThrow is a BVH capture.
 
-constant kWalk = "Animazoo_gangster_walk"
-constant kIdle = "Animazoo_hands_on_hips"
+constant kWalk = "proc_walk"
+constant kIdle = "iGame3D_underHandThrow"   -- it stands and shifts its weight before the throw
 constant kM = 30   -- engine units a metre
 local sClip, sFig, sT, sStepMS, sX, sClipNow, sTestKeys
 
@@ -16,7 +16,7 @@ on Game.OnStart
    Clip.Read kWalk
    Clip.MakeMeshes kWalk, 300
    Clip.Read kIdle
-   Clip.MakeMeshes kIdle, 90   -- an idle has no cycle: its first 3 seconds
+   Clip.MakeMeshes kIdle, 90   -- standing still: its first 3 seconds, before the throw
    focus on nothing
    put Entity.Spawn(kWalk & ".1", -120, 30, 150, "white") into sFig
    SetObjectRotation sFig, 0, pi / 2, 0   -- turned to walk across (+X)
@@ -30,7 +30,7 @@ on Game.OnUpdate
    put Fig.Keys() into tKeys
    if 119 is among the items of tKeys or 87 is among the items of tKeys then   -- W: walk
       put kWalk into tClip
-      put sClip[kWalk]["cycle_travel"] * kM * sStepMS / 1000 into tSpeed
+      put sClip[kWalk]["travel"] * kM * sStepMS / 1000 into tSpeed
    else   -- no key: stand and fidget
       put kIdle into tClip
       put 0 into tSpeed

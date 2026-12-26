@@ -66,7 +66,8 @@ the step files are the source), `../LIB_SPARK/howto/run_steps.py` (Spark's words
   maze_0N.cellmap). Libraries are found with `Game.FindFile` (as every LIB_GAMES game does).
 - 14: the wing is tipped toward you; meshes are swapped by renaming the object's mesh in
   gSceneObjects (`Entity.SetMesh` is not in Engine 1).
-- 15: the clip Animazoo_gangster_walk + Animazoo_hands_on_hips, scene at z 150.
+- 15: the clips proc_walk (worked out by maths, no capture) + the first 3 seconds of iGame3D_underHandThrow (standing), scene at z 150.
+  The second is CMU motion: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
 - 16: sample sounds in topics/16_Sound/Sounds/zap. In the Game Player sound is silent:
   LIB_SYSTEM/ISSUES 0013 (Audio.Init needs a "Viewport" group).
 - 17: a cube driven by keys; steps 3 and 5 add no code, only how to take notes / run a test.
