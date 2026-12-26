@@ -1,9 +1,9 @@
 -- HOWTO 15 Animation: BVH, step 1: the clip file
 -- Adding: Clip.Read: header lines and one line of numbers a frame
--- Needs topics 03, 06 and 14. Clips: LIB_MOCAP/library (BVH captures turned into stick text).
+-- Needs topics 03, 06 and 14. Clips: LIB_MOCAP/library, as stick text: proc_walk is worked out by maths, iGame3D_underHandThrow is a BVH capture.
 
-constant kWalk = "Animazoo_gangster_walk"
-constant kIdle = "Animazoo_hands_on_hips"
+constant kWalk = "proc_walk"
+constant kIdle = "iGame3D_underHandThrow"   -- it stands and shifts its weight before the throw
 constant kM = 30   -- engine units a metre
 local sClip
 
@@ -14,7 +14,7 @@ on Game.OnStart
    Mesh.Define "Floor", MeshGrid(10, 4, 30)
    get Entity.Spawn("Floor", 0, 30, 150, "#204020")
    Clip.Read kWalk
-   HUD.Set "Clip", "FRAMES" && sClip[kWalk]["frames"] && "  FPS" && sClip[kWalk]["fps"] && "  CYCLE" && sClip[kWalk]["cycle"], 20, 120, 12
+   HUD.Set "Clip", "FRAMES" && sClip[kWalk]["frames"] && "  FPS" && sClip[kWalk]["fps"] && "  SPEED" && sClip[kWalk]["travel"], 20, 120, 12
 end Game.OnStart
 
 -- read a LIB_MOCAP stick clip: header lines ("fps,30") into sClip[pName][...], frames into sClip[pName]["frame"][n]
